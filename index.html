@@ -2,7 +2,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Condensed:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Montserrat:wght@300;400;500;600&family=Courier+Prime:wght@400;700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
 
 <style>
   :root {
@@ -632,9 +632,103 @@
   .term p { margin: 0; font-size: 0.88rem; color: var(--ink-soft); }
   .sobre-quote { margin-top: 1.8rem; }
   .substack-name { font-family: "Cormorant Garamond", serif; font-style: italic; font-weight: 600; font-size: 1.9rem; color: var(--wine); line-height: 1.15; margin: 0.2rem 0; }
-</style>
 
-</head><body><nav class="nav">
+  /* Tipografía — titulares condensados, subtítulos tipo máquina, cursivas, firma y cuerpo Montserrat */
+  :root { --f-title: "Libre Caslon Condensed", "Playfair Display", Georgia, serif; --f-type: "Courier Prime", "Courier New", monospace; --f-ital: "Cormorant Garamond", Georgia, serif; --f-sign: "La Belle Aurore", "Brush Script MT", cursive; --f-body: "Montserrat", "Helvetica Neue", Arial, sans-serif; }
+  body { font-family: var(--f-body); font-weight: 400; }
+  h1, h2, h3 { font-family: var(--f-title); font-style: normal; font-weight: 500; text-transform: uppercase; letter-spacing: 0.02em; }
+  h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.02; }
+  h2 { line-height: 1.08; }
+  h3 { letter-spacing: 0.03em; }
+  .eyebrow, .kicker, .tag, .hero-tags a { font-family: var(--f-type); font-weight: 400; }
+  .eyebrow, .kicker { letter-spacing: 0.16em; }
+  .brand, .foot-brand { font-family: var(--f-sign); font-style: normal; font-weight: 400; letter-spacing: 0; }
+  .brand { font-size: 1.7rem; }
+  .foot-brand { font-size: 1.6rem; }
+  .price, .ritual-price, .step h4, .contact-alt a, .btn-primary, .btn-secondary { font-family: var(--f-body); }
+  .pull-quote, .ritual-quote p, .closing, .foot-quote, .contact-item a, .astro-tag, .paso-n, .step-num, .substack-name, .benefit-name { font-family: var(--f-ital); }
+
+  /* ---------- juego: elige una carta ---------- */
+  .game { margin-top: 4rem; text-align: center; }
+  .game-title { font-size: clamp(1.8rem, 4vw, 2.4rem); margin-bottom: 0.6rem; }
+  .game-sub { color: var(--ink-soft); max-width: 520px; margin: 0 auto 2rem; }
+  .tcards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; max-width: 560px; margin: 0 auto; perspective: 900px; }
+  @media (min-width: 760px) { .tcards { grid-template-columns: repeat(6, 1fr); max-width: 820px; gap: 1rem; } }
+  .tcard { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; aspect-ratio: 3 / 4.4; font: inherit; color: inherit; -webkit-tap-highlight-color: transparent; }
+  .tcard-in { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 0.7s cubic-bezier(.2,.7,.2,1); }
+  .tcard.is-up .tcard-in { transform: rotateY(180deg); }
+  .tcard:not(.is-up):hover .tcard-in { transform: translateY(-4px); }
+  .tface { position: absolute; inset: 0; border-radius: 14px 14px 10px 10px; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.5rem; box-shadow: 0 14px 28px -18px var(--shadow); }
+  .tfront { background: linear-gradient(160deg, var(--wine), #4a1421); border: 1px solid var(--gold); color: var(--gold); }
+  .tfront::before { content: ""; position: absolute; inset: 7px; border: 1px solid color-mix(in srgb, var(--gold) 55%, transparent); border-radius: 9px; }
+  .tback { transform: rotateY(180deg); background: var(--card); border: 1px solid var(--copper); color: var(--wine); }
+  .tnum { font-family: var(--f-ital); font-style: italic; font-size: 1.3rem; line-height: 1; }
+  .tstar { font-size: 1.4rem; line-height: 1; }
+  .tword { font-family: var(--f-title); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.95rem; text-align: center; padding: 0 0.3rem; }
+  .tcard.is-seen .tfront { box-shadow: 0 0 0 2px color-mix(in srgb, var(--gold) 55%, transparent), 0 14px 28px -18px var(--shadow); }
+  button.btn-secondary { background: transparent; font: inherit; font-size: 0.92rem; color: var(--ink); cursor: pointer; }
+  .game-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.8rem 1.4rem; margin: 1.8rem 0 1.4rem; }
+  .game-count { font-family: var(--f-type); font-size: 0.78rem; letter-spacing: 0.06em; color: var(--ink-soft); }
+  .game-panel { max-width: 620px; margin: 0 auto; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 1.8rem 1.6rem; min-height: 9rem; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  .game-panel.is-in { animation: gameIn 0.5s ease both; }
+  @keyframes gameIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .game-hint { margin: 0; color: var(--ink-soft); font-family: var(--f-ital); font-style: italic; font-size: 1.2rem; }
+  .game-n { font-family: var(--f-type); font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper); margin: 0 0 0.5rem; }
+  .game-t { font-family: var(--f-title); text-transform: uppercase; letter-spacing: 0.02em; font-weight: 500; color: var(--wine); font-size: clamp(1.3rem, 3vw, 1.7rem); line-height: 1.15; margin: 0 0 0.9rem; }
+  .game-x { margin: 0 0 1.2rem; color: var(--ink-soft); max-width: 520px; }
+  .game-q { margin: 0; font-family: var(--f-ital); font-style: italic; font-size: 1.3rem; line-height: 1.4; color: var(--wine); border-top: 1px solid var(--line); padding-top: 1rem; max-width: 520px; }
+  .game-q span { display: block; font-family: var(--f-type); font-style: normal; font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--copper); margin-bottom: 0.4rem; }
+  .game-end { margin: 1.4rem 0 1rem; color: var(--ink-soft); font-size: 0.92rem; max-width: 460px; }
+  @media (prefers-reduced-motion: reduce) { .tcard-in { transition: none; } .game-panel.is-in { animation: none; } }
+
+  /* ---------- comodidad de lectura ---------- */
+  details.more { margin: 0 0 1rem; }
+  details.more summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem; font-size: 0.88rem; font-weight: 500; color: var(--wine); border-bottom: 1px solid var(--copper-soft); padding-bottom: 0.15rem; margin-bottom: 1rem; }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::after { content: "+"; font-family: var(--f-ital); font-size: 1.2rem; line-height: 1; color: var(--copper); }
+  details.more[open] summary::after { content: "–"; }
+  details.more .more-close { display: none; }
+  details.more[open] .more-open { display: none; }
+  details.more[open] .more-close { display: inline; }
+  details.card-more { margin: 0 0 1.2rem; }
+  details.card-more .card-lines { margin-bottom: 0.2rem; }
+  .card .desc { flex: 0 0 auto; margin-bottom: 1.1rem; }
+  .card-actions { margin-top: auto; }
+  .card details.card-more { margin-top: auto; }
+  @media (max-width: 600px) {
+    section { padding: 3rem 0; }
+    .wrap { padding: 0 1.25rem; }
+    .nav-inner { padding: 0.6rem 1.25rem; }
+    .brand { font-size: 1.45rem; }
+    .hero { padding: 2.2rem 0 3rem; }
+    .hero-inner { gap: 1.8rem; }
+    h1 { font-size: 2.05rem; line-height: 1.08; }
+    .hero h1 { font-size: 2.05rem; }
+    .hero-sub { font-size: 0.97rem; margin-bottom: 1rem; }
+    .hero-tags { margin: 1.2rem 0 1.4rem; }
+    .section-head { margin-bottom: 2rem; }
+    .section-head h2, .about h2, .cta-section h2 { font-size: 1.65rem; line-height: 1.12; }
+    h3 { font-size: 1.15rem; }
+    .card-top h3 { font-size: 1.15rem; line-height: 1.15; }
+    .paso h3, .term h3 { font-size: 1.1rem; }
+    .about { gap: 1.6rem; }
+    .pull-quote { font-size: 1.2rem; margin-top: 1.2rem; }
+    .group { margin-bottom: 2.6rem; }
+    .cards { gap: 1rem; }
+    .card { padding: 1.3rem; border-radius: 16px; }
+    .card .desc { font-size: 0.92rem; }
+    .card-top { flex-wrap: wrap; row-gap: 0.1rem; }
+    .pasos { gap: 1.2rem; }
+    .closing { font-size: 1.25rem; margin-top: 2rem; }
+    .game { margin-top: 2.6rem; }
+    .game-sub { margin-bottom: 1.4rem; }
+    .game-panel { padding: 1.4rem 1.2rem; }
+    .game-q { font-size: 1.15rem; }
+    footer { padding: 2.2rem 1.25rem 3.5rem; }
+  }
+</style></head><body>
+
+<nav class="nav">
   <div class="nav-inner">
     <a class="brand" href="#top">La M de Maytee</a>
     <ul class="nav-links">
@@ -683,13 +777,71 @@
       <div>
         <p>Creo que hay momentos en los que necesitamos detenernos a observar nuestra vida desde otro lugar.</p>
         <p>A veces nos acostumbramos tanto a determinadas interpretaciones sobre quiénes somos, cómo sentimos o por qué nos suceden ciertas cosas, que olvidamos que pueden existir otras maneras de mirar nuestra experiencia.</p>
+        <details class="more"><summary><span class="more-open">Leer más</span><span class="more-close">Leer menos</span></summary>
         <p>Para mí, la astrología evolutiva es un lenguaje simbólico que nos invita a cuestionar, explorar y ampliar esas interpretaciones.</p>
         <p>No utilizo la carta natal para decirte quién eres, qué debes hacer o cómo será tu futuro. La utilizo como una herramienta para abrir conversaciones sobre nuestra identidad, nuestros vínculos, nuestras creencias, nuestros patrones y las posibilidades que quizás todavía no hemos considerado.</p>
         <p>Porque una configuración astrológica no determina quién eres. Y aunque no siempre podemos elegir nuestras circunstancias, sí podemos trabajar en la manera en que nos relacionamos con ellas.</p>
+        </details>
         <p class="philosophy"><strong>No se trata de convertirte en alguien diferente.</strong> Se trata de reconocer quién eres, comprender cómo te relacionas contigo y con tu historia, y descubrir qué deseas hacer con esa conciencia.</p>
-        <div class="concepts"><span>Autoconocimiento sin etiquetas</span><span>Conciencia como posibilidad de elección</span><span>El permiso de sentir, cuestionar y cambiar</span><span>La astrología como lenguaje simbólico, no como destino</span><span>La transformación como proceso personal, no como promesa</span><span>Integrar lo que comprendemos con acciones conscientes</span></div>
       </div>
     </div>
+      <div class="wrap game" id="juego">
+      <p class="eyebrow">Un juego para mirarte</p>
+      <h3 class="game-title">Elige una carta</h3>
+      <p class="game-sub">Estas son las seis ideas que guían mi trabajo. Toca una carta y descubre qué tiene para ti hoy.</p>
+      <div class="tcards" id="tcards"><button class="tcard" type="button" data-i="0" aria-pressed="false" aria-label="Carta I: descubrir"><span class="tcard-in"><span class="tface tfront"><span class="tnum">I</span><span class="tstar" aria-hidden="true">✧</span></span><span class="tface tback"><span class="tnum">I</span><span class="tword">Sin etiquetas</span></span></span></button><button class="tcard" type="button" data-i="1" aria-pressed="false" aria-label="Carta II: descubrir"><span class="tcard-in"><span class="tface tfront"><span class="tnum">II</span><span class="tstar" aria-hidden="true">✧</span></span><span class="tface tback"><span class="tnum">II</span><span class="tword">Elegir</span></span></span></button><button class="tcard" type="button" data-i="2" aria-pressed="false" aria-label="Carta III: descubrir"><span class="tcard-in"><span class="tface tfront"><span class="tnum">III</span><span class="tstar" aria-hidden="true">✧</span></span><span class="tface tback"><span class="tnum">III</span><span class="tword">Permiso</span></span></span></button><button class="tcard" type="button" data-i="3" aria-pressed="false" aria-label="Carta IV: descubrir"><span class="tcard-in"><span class="tface tfront"><span class="tnum">IV</span><span class="tstar" aria-hidden="true">✧</span></span><span class="tface tback"><span class="tnum">IV</span><span class="tword">Símbolo</span></span></span></button><button class="tcard" type="button" data-i="4" aria-pressed="false" aria-label="Carta V: descubrir"><span class="tcard-in"><span class="tface tfront"><span class="tnum">V</span><span class="tstar" aria-hidden="true">✧</span></span><span class="tface tback"><span class="tnum">V</span><span class="tword">Proceso</span></span></span></button><button class="tcard" type="button" data-i="5" aria-pressed="false" aria-label="Carta VI: descubrir"><span class="tcard-in"><span class="tface tfront"><span class="tnum">VI</span><span class="tstar" aria-hidden="true">✧</span></span><span class="tface tback"><span class="tnum">VI</span><span class="tword">Integrar</span></span></span></button></div>
+      <div class="game-actions">
+        <button class="btn-secondary" type="button" id="game-random">Sorpréndeme</button>
+        <span class="game-count" id="game-count" aria-live="polite">Cartas descubiertas: 0 de 6</span>
+      </div>
+      <div class="game-panel" id="game-panel" aria-live="polite">
+        <p class="game-hint">Tu carta aparecerá aquí.</p>
+      </div>
+    </div>
+    <script>
+    (function () {
+      var D = [{"n": "I", "t": "Autoconocimiento sin etiquetas", "x": "Conocerte no es encontrar una etiqueta que te defina. Es observar cómo piensas, sientes y te relacionas, sin encerrarte en una sola explicación.", "q": "¿Qué etiqueta te pusieron que ya no te queda?"}, {"n": "II", "t": "Conciencia como posibilidad de elección", "x": "Cuando ves un patrón, deja de ser automático. No siempre podemos elegir nuestras circunstancias, pero sí cómo nos relacionamos con ellas.", "q": "¿Qué patrón repites que hoy podrías mirar distinto?"}, {"n": "III", "t": "El permiso de sentir, cuestionar y cambiar", "x": "Puedes sentir lo que sientes, cuestionar lo que te enseñaron y cambiar la idea que tienes de ti. Todo eso también es parte del camino.", "q": "¿Qué te gustaría permitirte sentir o cuestionar?"}, {"n": "IV", "t": "La astrología como lenguaje simbólico, no como destino", "x": "Tu carta natal no dice qué será de ti. Ofrece símbolos para abrir conversaciones sobre tu identidad, tus vínculos y tus creencias.", "q": "¿Qué parte de tu historia te gustaría mirar como símbolo y no como sentencia?"}, {"n": "V", "t": "La transformación como proceso personal, no como promesa", "x": "Nadie puede prometerte que vas a cambiar. El cambio es tuyo, tiene su propio ritmo y empieza cuando te miras con honestidad.", "q": "¿Qué cambio vienes sintiendo, aunque sea pequeño?"}, {"n": "VI", "t": "Integrar lo que comprendemos con acciones conscientes", "x": "Entender es el primer paso. Integrar es llevar eso a lo cotidiano con una decisión pequeña y real.", "q": "¿Qué pequeña acción podrías hacer esta semana?"}];
+      var cards = Array.prototype.slice.call(document.querySelectorAll('#tcards .tcard'));
+      var panel = document.getElementById('game-panel');
+      var count = document.getElementById('game-count');
+      var rnd = document.getElementById('game-random');
+      var seen = {};
+      function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+      function show(i, scroll) {
+        var c = D[i], n = 0;
+        seen[i] = true;
+        cards.forEach(function (b, k) {
+          var on = k === i;
+          b.classList.toggle('is-up', on);
+          b.classList.toggle('is-seen', !!seen[k] && !on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          if (seen[k]) n++;
+        });
+        count.textContent = 'Cartas descubiertas: ' + n + ' de 6';
+        var html = '<p class="game-n">Carta ' + esc(c.n) + '</p><h4 class="game-t">' + esc(c.t) + '</h4><p class="game-x">' + esc(c.x) + '</p><p class="game-q"><span>Para pensar hoy</span>' + esc(c.q) + '</p>';
+        if (n === 6) {
+          html += '<p class="game-end">Ya recorriste las seis cartas. Si quieres mirarlas en tu propia historia, conversemos.</p><a class="btn-primary" href="#experiencias">Ver las experiencias</a>';
+        }
+        panel.innerHTML = html;
+        panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in');
+        if (scroll) {
+          var r = panel.getBoundingClientRect();
+          if (r.bottom > window.innerHeight || r.top < 0) {
+            panel.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest' });
+          }
+        }
+      }
+      cards.forEach(function (b, i) { b.addEventListener('click', function () { show(i, true); }); });
+      var last = -1;
+      rnd.addEventListener('click', function () {
+        var pool = [];
+        for (var k = 0; k < 6; k++) if (!seen[k] && k !== last) pool.push(k);
+        if (!pool.length) for (var j = 0; j < 6; j++) if (j !== last) pool.push(j);
+        last = pool[Math.floor(Math.random() * pool.length)];
+        show(last, true);
+      });
+    })();
+    </script>
   </section>
 
   <section id="como-trabajo">
@@ -720,14 +872,16 @@
           <div class="card-top">
             <span class="sym" aria-hidden="true">☉</span>
             <h3>Carta natal evolutiva</h3>
-            <span class="price">RD$5,000</span>
+            <span class="price">RD$3,000</span>
           </div>
           <p class="tag">Conócete desde otra perspectiva</p>
           <p class="desc">Una invitación a explorar tu configuración natal como un mapa simbólico de posibilidades. Reflexionamos sobre tu identidad, tus necesidades emocionales, tus recursos, tus vínculos y los patrones que reconoces en tu historia. No se trata de descubrir una identidad fija, sino de ampliar las maneras en que puedes comprenderte.</p>
+          <details class="more card-more"><summary><span class="more-open">Cómo se desarrolla y qué recibes</span><span class="more-close">Ocultar detalles</span></summary>
           <div class="card-lines">
             <div><b>Cómo se desarrolla</b><span>Empezamos escuchando tu historia y tus preguntas. Después miramos tu carta natal juntas, en una sesión de una hora.</span></div>
             <div><b>Qué recibes</b><span>Un reporte personalizado y una sesión de una hora.</span></div>
           </div>
+          </details>
           <div class="card-actions">
             <a class="book-link" href="https://wa.me/18496531474?text=Hola%20Maytee%2C%20me%20gustar%C3%ADa%20agendar%3A%20Carta%20Natal.%20%C2%BFQu%C3%A9%20disponibilidad%20tienes%3F" rel="noopener">Agendar por WhatsApp <span aria-hidden="true">→</span></a>
             <a class="alt" href="https://cal.com/lamdemaytee/consulta" target="_blank" rel="noopener">o ver calendario</a>
@@ -741,10 +895,12 @@
           </div>
           <p class="tag">Comprende el momento que estás viviendo</p>
           <p class="desc">Hay etapas en las que sentimos que algo está cambiando, pero todavía no sabemos cómo darle sentido. Usamos los movimientos astrológicos actuales en relación con tu carta natal como herramienta simbólica para ampliar tu perspectiva e identificar acciones que deseas comenzar a implementar.</p>
+          <details class="more card-more"><summary><span class="more-open">Cómo se desarrolla y qué recibes</span><span class="more-close">Ocultar detalles</span></summary>
           <div class="card-lines">
             <div><b>Cómo se desarrolla</b><span>En una sesión de 60 minutos observamos los tránsitos del momento y los temas que se activan en tu vida. Puedes volver con la frecuencia que necesites.</span></div>
             <div><b>Qué recibes</b><span>Una sesión de 60 minutos, para una consulta puntual o para acompañar tu proceso en el tiempo.</span></div>
           </div>
+          </details>
           <div class="card-actions">
             <a class="book-link" href="https://wa.me/18496531474?text=Hola%20Maytee%2C%20me%20gustar%C3%ADa%20agendar%3A%20Sesi%C3%B3n%20de%20Seguimiento.%20%C2%BFQu%C3%A9%20disponibilidad%20tienes%3F" rel="noopener">Agendar por WhatsApp <span aria-hidden="true">→</span></a>
             <a class="alt" href="https://cal.com/lamdemaytee/consulta" target="_blank" rel="noopener">o ver calendario</a>
@@ -754,14 +910,16 @@
           <div class="card-top">
             <span class="sym" aria-hidden="true">☀</span>
             <h3>Revolución solar</h3>
-            <span class="price">RD$4,500</span>
+            <span class="price">RD$3,500</span>
           </div>
           <p class="tag">Explora tu nuevo ciclo</p>
           <p class="desc">Cada cumpleaños puede ser una oportunidad para observar dónde estamos, qué hemos aprendido y hacia dónde queremos dirigir nuestra atención. Exploramos de forma simbólica los temas que pueden acompañar tu nuevo ciclo personal, sin asumir que el futuro está escrito.</p>
+          <details class="more card-more"><summary><span class="more-open">Cómo se desarrolla y qué recibes</span><span class="more-close">Ocultar detalles</span></summary>
           <div class="card-lines">
             <div><b>Cómo se desarrolla</b><span>Conversamos sobre cómo llegas a este cumpleaños y luego exploramos tu revolución solar en una sesión de una hora.</span></div>
             <div><b>Qué recibes</b><span>Un reporte personalizado y una sesión de una hora.</span></div>
           </div>
+          </details>
           <div class="card-actions">
             <a class="book-link" href="https://wa.me/18496531474?text=Hola%20Maytee%2C%20me%20gustar%C3%ADa%20agendar%3A%20Revoluci%C3%B3n%20Solar.%20%C2%BFQu%C3%A9%20disponibilidad%20tienes%3F" rel="noopener">Agendar por WhatsApp <span aria-hidden="true">→</span></a>
             <a class="alt" href="https://cal.com/lamdemaytee/consulta" target="_blank" rel="noopener">o ver calendario</a>
@@ -775,10 +933,12 @@
           </div>
           <p class="tag">Mirarnos a través de los vínculos</p>
           <p class="desc">Nuestros vínculos también son espacios de autoconocimiento. La sinastría explora de forma simbólica las diferencias, necesidades y dinámicas que pueden aparecer entre dos personas, sin reducir la relación a una compatibilidad predeterminada.</p>
+          <details class="more card-more"><summary><span class="more-open">Cómo se desarrolla y qué recibes</span><span class="more-close">Ocultar detalles</span></summary>
           <div class="card-lines">
             <div><b>Cómo se desarrolla</b><span>Miramos las dos cartas juntas en una sesión de una hora, con calma y sin etiquetas.</span></div>
             <div><b>Qué recibes</b><span>Un reporte personalizado y una sesión de una hora.</span></div>
           </div>
+          </details>
           <div class="card-actions">
             <a class="book-link" href="https://wa.me/18496531474?text=Hola%20Maytee%2C%20me%20gustar%C3%ADa%20agendar%3A%20Sinastr%C3%ADa.%20%C2%BFQu%C3%A9%20disponibilidad%20tienes%3F" rel="noopener">Agendar por WhatsApp <span aria-hidden="true">→</span></a>
             <a class="alt" href="https://cal.com/lamdemaytee/consulta" target="_blank" rel="noopener">o ver calendario</a>
@@ -788,14 +948,16 @@
           <div class="card-top">
             <span class="sym" aria-hidden="true">☾</span>
             <h3>Alma Recién Llegada</h3>
-            <span class="price">RD$5,595</span>
+            <span class="price">RD$5,000</span>
           </div>
           <p class="tag">Recibir una nueva vida con atención</p>
           <p class="desc">La carta natal de quien acaba de llegar al mundo, leída como un mapa simbólico de sus potenciales y necesidades. Una forma de recibir una nueva vida con consciencia y de pensar cómo acompañarla.</p>
+          <details class="more card-more"><summary><span class="more-open">Cómo se desarrolla y qué recibes</span><span class="more-close">Ocultar detalles</span></summary>
           <div class="card-lines">
             <div><b>Cómo se desarrolla</b><span>En una sesión de una hora leemos juntas la carta del bebé y conversamos sobre lo que resuena contigo.</span></div>
             <div><b>Qué recibes</b><span>Un reporte personalizado y una sesión de una hora.</span></div>
           </div>
+          </details>
           <div class="card-actions">
             <a class="book-link" href="https://wa.me/18496531474?text=Hola%20Maytee%2C%20me%20gustar%C3%ADa%20agendar%3A%20Alma%20Reci%C3%A9n%20Llegada.%20%C2%BFQu%C3%A9%20disponibilidad%20tienes%3F" rel="noopener">Agendar por WhatsApp <span aria-hidden="true">→</span></a>
             <a class="alt" href="https://cal.com/lamdemaytee/consulta" target="_blank" rel="noopener">o ver calendario</a>
@@ -817,10 +979,12 @@
           </div>
           <p class="tag">Un espacio para escuchar tu intuición</p>
           <p class="desc">Utilizamos imágenes, arquetipos y símbolos como puntos de partida para la reflexión personal. La intención no es entregar certezas absolutas, sino abrir preguntas y perspectivas sobre lo que estás viviendo.</p>
+          <details class="more card-more"><summary><span class="more-open">Cómo se desarrolla y qué recibes</span><span class="more-close">Ocultar detalles</span></summary>
           <div class="card-lines">
             <div><b>Cómo se desarrolla</b><span>Con las cartas del oráculo abrimos una conversación contigo: lo que aparece sirve de punto de partida para preguntarte y elegir.</span></div>
             <div><b>Qué recibes</b><span>Una lectura de oráculos con mensaje y guía para tu momento.</span></div>
           </div>
+          </details>
           <div class="card-actions">
             <a class="book-link" href="https://wa.me/18496531474?text=Hola%20Maytee%2C%20me%20gustar%C3%ADa%20agendar%3A%20Lectura%20de%20Or%C3%A1culos.%20%C2%BFQu%C3%A9%20disponibilidad%20tienes%3F" rel="noopener">Agendar por WhatsApp <span aria-hidden="true">→</span></a>
             <a class="alt" href="https://cal.com/lamdemaytee/consulta" target="_blank" rel="noopener">o ver calendario</a>
@@ -842,10 +1006,12 @@
           </div>
           <p class="tag">Reconectar contigo</p>
           <p class="desc">Un espacio simbólico y ritual de introspección que honra el vínculo entre el útero, la luna y la energía creadora, desde la tradición del Rito 13° Munay Ki.</p>
+          <details class="more card-more"><summary><span class="more-open">Cómo se desarrolla y qué recibes</span><span class="more-close">Ocultar detalles</span></summary>
           <div class="card-lines">
             <div><b>Cómo se desarrolla</b><span>Es un ritual que se coordina contigo. Elegimos el día y la hora al agendar.</span></div>
             <div><b>Qué recibes</b><span>Una iniciación ritual dentro del Rito 13° Munay Ki.</span></div>
           </div>
+          </details>
           <div class="card-actions">
             <a class="book-link" href="https://wa.me/18496531474?text=Hola%20Maytee%2C%20me%20gustar%C3%ADa%20agendar%3A%20Sanaci%C3%B3n%20de%20%C3%9Atero%20%C2%B7%20Rito%2013%C2%B0.%20%C2%BFQu%C3%A9%20disponibilidad%20tienes%3F" rel="noopener">Agendar por WhatsApp <span aria-hidden="true">→</span></a>
             <a class="alt" href="https://cal.com/lamdemaytee/consulta" target="_blank" rel="noopener">o ver calendario</a>
@@ -855,14 +1021,16 @@
           <div class="card-top">
             <span class="sym" aria-hidden="true">∿</span>
             <h3>Limpieza Energética</h3>
-            <span class="price">RD$6,500</span>
+            <span class="price">RD$5,000</span>
           </div>
           <p class="tag">Un ritual de agua</p>
           <p class="desc">Bañas tu cuerpo físico cada día, pero ¿qué pasa con tu cuerpo energético? Con hierbas, sales y flores creamos un gesto simbólico para pausar, soltar lo acumulado y volver a ti. El agua es una herramienta viva, tu cuerpo es el altar y tu intención es la guía.</p>
+          <details class="more card-more"><summary><span class="more-open">Cómo se desarrolla y qué recibes</span><span class="more-close">Ocultar detalles</span></summary>
           <div class="card-lines">
             <div><b>Cómo se desarrolla</b><span>Preparamos el espacio y el cuerpo, usamos hierbas, sales y flores, y cerramos llamando tu atención de vuelta a ti.</span></div>
             <div><b>Qué recibes</b><span>Un ritual de baño o ducha con hierbas, sales y flores.</span></div>
           </div>
+          </details>
           <div class="card-actions">
             <a class="book-link" href="https://wa.me/18496531474?text=Hola%20Maytee%2C%20me%20gustar%C3%ADa%20agendar%3A%20Limpieza%20Energ%C3%A9tica.%20%C2%BFQu%C3%A9%20disponibilidad%20tienes%3F" rel="noopener">Agendar por WhatsApp <span aria-hidden="true">→</span></a>
             <a class="alt" href="https://cal.com/lamdemaytee/consulta" target="_blank" rel="noopener">o ver calendario</a>
@@ -885,9 +1053,11 @@
         <p>Y la astrología llegó a mi vida como llegan algunas de las experiencias que más nos transforman: en medio de preguntas para las que todavía no teníamos palabras.</p>
         <p>En ella encontré un lenguaje que me permitió observar desde otra perspectiva muchas cosas que sentía, pensaba y experimentaba, pero que no siempre sabía cómo comprender.</p>
         <p>Con el tiempo descubrí que lo que más me apasiona no es simplemente estudiar símbolos o interpretar configuraciones astrológicas. Es explorar cómo esos símbolos pueden ayudarnos a hacernos preguntas, cuestionar nuestras creencias y reconocer posibilidades que antes no podíamos contemplar.</p>
+        <details class="more"><summary><span class="more-open">Leer más</span><span class="more-close">Leer menos</span></summary>
         <p>Me conmueve profundamente cuando una persona se da permiso de sentir, de mirarse con mayor honestidad y de considerar que puede hacer algo diferente con lo que descubre de sí misma.</p>
         <p>Por eso hoy creo experiencias de autoconocimiento que integran la astrología evolutiva, el simbolismo y la reflexión. No porque tenga todas las respuestas, sino porque creo en el valor de seguir haciéndonos preguntas.</p>
         <p>Y porque sigo aprendiendo, en mi propio camino, que comprendernos también puede ser una forma de darnos permiso para elegir.</p>
+        </details>
       </div>
     </div>
   </section>
